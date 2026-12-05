@@ -1,6 +1,3 @@
-from typing import Optional
-
-
 class ListNode:
      def __init__(self, val=0, next=None):
          self.val = val
@@ -8,9 +5,12 @@ class ListNode:
 
 
 class Solution:
-    def reverseList(self, head: Optional[ListNode]) -> Optional[ListNode]:
-        print(head.val)
-        print(head.next)
+    def reverseList(self, head):
+        if not head or not head.next:
+            return head
 
+        result = self.reverseList(head.next)
+        head.next.next = head
+        head.next = None
 
-print(Solution().reverseList())
+        return result
